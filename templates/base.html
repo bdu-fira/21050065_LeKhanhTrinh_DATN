@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Phân Tích Cảm Xúc{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007BFF;
+            --primary-dark: #0056b3;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --white: #ffffff;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header styles */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: var(--box-shadow);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            padding: 0 50px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info span {
+            margin-right: 10px;
+        }
+
+        /* Button styles */
+        .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.875rem;
+        }
+
+        /* Badge styles */
+        .badge {
+            display: inline-block;
+            padding: 3px 7px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .badge-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .badge-secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .badge-success {
+            background-color: var(--success-color);
+            color: var(--white);
+        }
+
+        .badge-danger {
+            background-color: var(--danger-color);
+            color: var(--white);
+        }
+
+        /* Table styles */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .user-table, .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: var(--box-shadow);
+            background-color: var(--white);
+        }
+
+        .user-table th, .history-table th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .user-table td, .history-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .user-table tr:hover, .history-table tr:hover {
+            background-color: rgba(0, 123, 255, 0.05);
+        }
+
+        /* Admin container */
+        .admin-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+        }
+
+        .admin-actions {
+            margin-bottom: 20px;
+        }
+
+        /* Flash messages */
+        .alert {
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: var(--border-radius);
+        }
+
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success-color);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: var(--danger-color);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .nav-links {
+                margin-top: 10px;
+            }
+
+            .nav-links li {
+                margin: 0 5px;
+            }
+
+            .user-info {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body data-is-logged-in="{{ 'true' if 'user_id' in session else 'false' }}"data-is-admin="{{ 'true' if 'user_id' in session and session['role'] == 'admin' else 'false' }}">
+    <header>
+        <h1>HỆ THỐNG PHÂN TÍCH CẢM XÚC</h1>
+    </header>
+
+    <div class="container">
+        <nav class="navbar">
+            <a href="{{ url_for('home') }}" class="nav-brand">
+                <i class="fas fa-home"></i> Trang chủ
+            </a>
+            
+            <!-- Trong phần nav-links -->
+             <ul class="nav-links">
+    {% if 'user_id' in session %}
+        {% if session['role'] == 'admin' %}
+        <li><a href="{{ url_for('admin_users') }}"><i class="fas fa-users-cog"></i> Quản lý</a></li>
+        {% endif %}
+        <li><a href="{{ url_for('user_history') }}"><i class="fas fa-history"></i> Lịch sử</a></li>
+        <li class="user-info">
+            <span>Xin chào, {{ session['username'] }}</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">
+                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </a>
+        </li>
+    {% else %}
+        <li><a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a></li>
+        <li><a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Đăng ký</a></li>
+    {% endif %}</ul>
+        </nav>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

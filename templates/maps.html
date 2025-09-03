@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân tích bình luận Google Maps</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+    .analysis-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 10px;
+    }
+    
+    .input-section {
+        margin: 1rem 0;
+        gap: 8px;
+    }
+    
+    .input-section input {
+        width: 70%;
+        max-width: 500px;
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    #analyze-button {
+        padding: 10px 20px;
+    }
+</style>
+</head>
+
+<body>
+    <div class="analysis-container">
+        <header>
+            <h1><i class="fas fa-map-marked-alt"></i> PHÂN TÍCH BÌNH LUẬN GOOGLE MAPS</h1>
+            <button class="home-button" onclick="window.location.href='/'">
+                <i class="fas fa-home"></i> Trang Chủ
+            </button>
+        </header>
+
+        <div class="input-section">
+            <input type="text" id="place-url" placeholder="Nhập URL địa điểm Google Maps (ví dụ: https://maps.app.goo.gl/...)">
+            <button id="analyze-button">
+                <i class="fas fa-chart-bar"></i> Phân Tích
+            </button>
+        </div>
+        
+        <div class="filter-controls">
+            <div class="time-filter">
+                <button class="filter-btn" id="time-filter-btn">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="time-filter-text">Tất cả thời gian</span>
+                    <i class="fas fa-caret-down"></i>
+                </button>
+                <div class="time-options">
+                    <div data-range="all">Tất cả thời gian</div>
+                    <div data-range="today">Hôm nay</div>
+                    <div data-range="week">Tuần này</div>
+                    <div data-range="month">Tháng này</div>
+                    <div data-range="year">Năm nay</div>
+                </div>
+            </div>
+            <button class="apply-filter-btn" id="apply-filter-btn">
+                <i class="fas fa-filter"></i> Áp dụng
+            </button>
+        </div>
+
+        <div id="notification"></div>
+        <div id="place-info-container"></div>
+        <div id="stats-container"></div>
+        <div class="keyword-stats">
+    <h3>📊 Từ khóa xuất hiện nhiều nhất</h3>
+    <div class="keyword-stats-container">
+        <div class="keyword-column">
+            <h4><i class="fas fa-smile"></i> Từ tích cực</h4>
+            <div id="positive-keywords-list" class="keywords-list"></div>
+        </div>
+        <div class="keyword-column">
+            <h4><i class="fas fa-frown"></i> Từ tiêu cực</h4>
+            <div id="negative-keywords-list" class="keywords-list"></div>
+        </div>
+    </div>
+</div>
+<div class="export-actions">
+    <button onclick="exportToExcel()" class="btn btn-success">
+        <i class="fas fa-file-excel"></i> Xuất Excel
+    </button>
+    <button onclick="exportChart()" class="btn btn-primary">
+        <i class="fas fa-download"></i> Xuất đồ thị
+    </button>
+</div>
+
+<!-- Thêm sau stats-container và trước keyword-stats -->
+<div id="conclusions-container"></div>
+
+        <div class="results-section">
+            <div class="sentiment-column very-positive">
+                <h2><i class="fas fa-grin-stars"></i> RẤT TÍCH CỰC</h2>
+                <div id="very-positive-reviews"></div>
+            </div>
+            <div class="sentiment-column positive">
+                <h2><i class="fas fa-smile"></i> TÍCH CỰC</h2>
+                <div id="positive-reviews"></div>
+            </div>
+            <div class="sentiment-column neutral">
+                <h2><i class="fas fa-meh"></i> TRUNG LẬP</h2>
+                <div id="neutral-reviews"></div>
+            </div>
+            <div class="sentiment-column negative">
+                <h2><i class="fas fa-frown"></i> TIÊU CỰC</h2>
+                <div id="negative-reviews"></div>
+            </div>
+            <div class="sentiment-column very-negative">
+                <h2><i class="fas fa-angry"></i> RẤT TIÊU CỰC</h2>
+                <div id="very-negative-reviews"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/maps-script.js"></script>
+</body>
+</html>

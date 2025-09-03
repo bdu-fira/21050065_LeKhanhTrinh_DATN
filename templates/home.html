@@ -1,0 +1,622 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <div class="intro-section">
+        <h1>PHÂN TÍCH CẢM XÚC BÌNH LUẬN</h1>
+        <p class="subtitle">Hệ thống phân tích cảm xúc từ bình luận trên các nền tảng mạng xã hội</p>
+        
+        <div class="project-info">
+            <div class="info-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Giảng viên: NGUYỄN HỒ HẢI</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>Sinh viên: Lê Khánh Trình - 21050065</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="platform-section">
+        <h2><i class="fas fa-th-large"></i> LỰA CHỌN NỀN TẢNG</h2>
+        
+        <div class="platform-grid">
+            <div class="platform-card" onclick="window.location.href='/youtube'">
+                <div class="platform-icon">
+                    <img src="https://www.gstatic.com/youtube/img/branding/youtubelogo/svg/youtubelogo.svg" alt="YouTube">
+                </div>
+                <div class="platform-info">
+                    <h3>YouTube</h3>
+                    <p>Phân tích bình luận video</p>
+                    <div class="platform-action">
+                        <span>Bắt đầu phân tích</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="platform-card" onclick="window.location.href='/facebook'">
+                <div class="platform-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+                </div>
+                <div class="platform-info">
+                    <h3>Facebook</h3>
+                    <p>Phân tích bình luận bài viết</p>
+                    <div class="platform-action">
+                        <span>Bắt đầu phân tích</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="platform-card" onclick="window.location.href='/cungbandulich'">
+                <div class="platform-icon">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5Tr_BVZrnHEKUeQISQnBQBPQxqRTrT2X-zQ&s" alt="Cungbandulich">
+                </div>
+                <div class="platform-info">
+                    <h3>Cungbandulich</h3>
+                    <p>Phân tích bình luận bài viết</p>
+                    <div class="platform-action">
+                        <span>Bắt đầu phân tích</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="platform-card" onclick="window.location.href='/maps'">
+                <div class="platform-icon">
+                    <img src="https://logo-marque.com/wp-content/uploads/2022/01/Google-Maps-Logo.png" alt="Google Maps">
+                </div>
+                <div class="platform-info">
+                    <h3>Google Maps</h3>
+                    <p>Phân tích đánh giá địa điểm</p>
+                    <div class="platform-action">
+                        <span>Bắt đầu phân tích</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="dictionary-section">
+    <h2><i class="fas fa-book"></i> QUẢN LÝ TỪ ĐIỂN CẢM XÚC</h2>
+    
+    {% if 'user_id' in session and session['role'] == 'admin' %}
+    <div class="dictionary-controls">
+        <div class="dictionary-form">
+            <input type="text" id="new-word" placeholder="Nhập từ mới">
+            <select id="word-sentiment">
+                <option value="Tích cực">Tích cực</option>
+                <option value="Tiêu cực">Tiêu cực</option>
+            </select>
+            <button id="add-word-btn" class="btn-primary">
+                <i class="fas fa-plus"></i> Thêm từ
+            </button>
+        </div>
+        
+        <div class="word-list-container">
+            <div class="word-list-header">
+                <span>Từ khóa</span>
+                <span>Cảm xúc</span>
+                <span>Hành động</span>
+            </div>
+            <div class="word-list" id="word-list">
+                <!-- Danh sách từ sẽ được tải ở đây -->
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        <i class="fas fa-lock"></i> Chỉ quản trị viên mới có quyền truy cập tính năng này
+    </div>
+    {% endif %}
+</div>
+</div>
+
+<style>
+    /* Main Content Styles */
+    .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    /* Intro Section */
+    .intro-section {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px 0;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .intro-section h1 {
+        color: #2c3e50;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+    
+    .subtitle {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+    }
+    
+    .project-info {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        padding: 10px 20px;
+        border-radius: 30px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .info-item i {
+        color: #3498db;
+    }
+    
+    /* Platform Section */
+    .platform-section {
+        margin-bottom: 40px;
+    }
+    
+    .platform-section h2 {
+        color: #2c3e50;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .platform-section h2 i {
+        color: #3498db;
+    }
+    
+    .platform-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .platform-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    
+    .platform-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .platform-icon {
+        padding: 20px;
+        text-align: center;
+        background: #f8f9fa;
+    }
+    
+    .platform-icon img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+    }
+    
+    .platform-info {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .platform-info h3 {
+        margin: 0 0 10px 0;
+        color: #2c3e50;
+        font-size: 1.2rem;
+    }
+    
+    .platform-info p {
+        color: #7f8c8d;
+        margin: 0 0 15px 0;
+        flex-grow: 1;
+    }
+    
+    .platform-action {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #3498db;
+        font-weight: 500;
+        padding-top: 10px;
+        border-top: 1px solid #eee;
+    }
+    
+    /* Dictionary Section */
+    .dictionary-section {
+        margin-bottom: 40px;
+    }
+    
+    .dictionary-section h2 {
+        color: #2c3e50;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .dictionary-section h2 i {
+        color: #3498db;
+    }
+    
+    .dictionary-controls {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dictionary-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .dictionary-form input {
+        flex: 1;
+        min-width: 200px;
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    
+    .dictionary-form select {
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+        background: white;
+    }
+    
+    .dictionary-form button {
+        padding: 10px 20px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .dictionary-form button:hover {
+        background: #2980b9;
+    }
+    
+    .word-list-container {
+        border: 1px solid #eee;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    
+    .word-list-header {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        background: #f8f9fa;
+        padding: 10px 15px;
+        font-weight: 600;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .word-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .word-item {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        padding: 10px 15px;
+        border-bottom: 1px solid #eee;
+        align-items: center;
+    }
+    
+    .word-item:last-child {
+        border-bottom: none;
+    }
+    
+    .word-item .sentiment-positive {
+        color: #27ae60;
+    }
+    
+    .word-item .sentiment-negative {
+        color: #e74c3c;
+    }
+    
+    .word-item .delete-btn {
+        color: #e74c3c;
+        cursor: pointer;
+        background: none;
+        border: none;
+        text-align: left;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .platform-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .dictionary-form {
+            flex-direction: column;
+        }
+        
+        .dictionary-form input,
+        .dictionary-form select,
+        .dictionary-form button {
+            width: 100%;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .platform-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .project-info {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+</style>
+
+    <script>
+        // Trong phần script của home.html
+document.addEventListener('DOMContentLoaded', function() {
+    const addWordBtn = document.getElementById('add-word-btn');
+    const newWordInput = document.getElementById('new-word');
+    const wordSentimentSelect = document.getElementById('word-sentiment');
+    const wordListContainer = document.getElementById('word-list');
+    const notification = document.getElementById('notification');
+
+    // Kiểm tra xem có phải là admin không
+    const isAdmin = document.body.dataset.isAdmin === 'true';
+
+    // Hàm hiển thị thông báo
+    function showNotification(message, isSuccess = true) {
+        if (notification) {
+            notification.textContent = message;
+            notification.className = isSuccess ? 'notification success show' : 'notification error show';
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    }
+
+    // Nếu không phải admin, vô hiệu hóa các nút
+    if (!isAdmin && addWordBtn) {
+        addWordBtn.disabled = true;
+        addWordBtn.title = "Chỉ quản trị viên mới có quyền thêm từ";
+    }
+
+    // Hàm tải danh sách từ
+    async function loadWordList() {
+        try {
+            const response = await fetch('/get-dictionary');
+            if (!response.ok) {
+                if (response.status === 403) {
+                    showNotification('Bạn không có quyền truy cập từ điển', false);
+                    return;
+                }
+                throw new Error('Không thể tải từ điển');
+            }
+            
+            const data = await response.json();
+            renderWordList(data);
+        } catch (error) {
+            showNotification(error.message, false);
+            console.error('Lỗi khi tải từ điển:', error);
+        }
+    }
+
+    // Hàm hiển thị danh sách từ
+    function renderWordList(words) {
+        if (!wordListContainer) return;
+        
+        wordListContainer.innerHTML = '';
+        
+        if (!words || words.length === 0) {
+            wordListContainer.innerHTML = '<p>Chưa có từ nào trong từ điển</p>';
+            return;
+        }
+
+        words.forEach(word => {
+            const wordItem = document.createElement('div');
+            wordItem.className = 'word-item';
+            
+            // Chỉ hiển thị nút xóa cho admin
+            const deleteButton = isAdmin ? 
+                `<button class="delete-word" data-word="${word.keyword}"><i class="fas fa-trash"></i></button>` : 
+                `<span class="no-permission">Không có quyền</span>`;
+            
+            wordItem.innerHTML = `
+                <span>${word.keyword}</span>
+                <span class="sentiment-${word.sentiment === 'Tích cực' ? 'positive' : 'negative'}">
+                    ${word.sentiment}
+                </span>
+                ${deleteButton}
+            `;
+            wordListContainer.appendChild(wordItem);
+        });
+
+        // Thêm sự kiện cho nút xóa (nếu là admin)
+        if (isAdmin) {
+            document.querySelectorAll('.delete-word').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const wordToDelete = this.getAttribute('data-word');
+                    try {
+                        const response = await fetch('/delete-word', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ word: wordToDelete })
+                        });
+
+                        if (!response.ok) {
+                            if (response.status === 403) {
+                                showNotification('Bạn không có quyền xóa từ', false);
+                                return;
+                            }
+                            throw new Error('Không thể xóa từ');
+                        }
+
+                        const result = await response.json();
+                        showNotification(result.message, result.success);
+                        loadWordList();
+                    } catch (error) {
+                        showNotification(error.message, false);
+                        console.error('Lỗi khi xóa từ:', error);
+                    }
+                });
+            });
+        }
+    }
+
+    // Sự kiện thêm từ mới
+    // Sự kiện thêm từ mới
+    if (addWordBtn) {
+        addWordBtn.addEventListener('click', async function() {
+            if (!isAdmin) {
+                showNotification('Chỉ quản trị viên mới có quyền thêm từ vào từ điển.', false);
+                return;
+            }
+
+            const newWord = newWordInput.value.trim();
+            const sentiment = wordSentimentSelect.value;
+
+            if (!newWord) {
+                showNotification('Vui lòng nhập từ khóa cần thêm vào từ điển.', false);
+                return;
+            }
+
+            if (newWord.length < 2 || newWord.length > 50) {
+                showNotification('Từ khóa phải có độ dài từ 2 đến 50 ký tự.', false);
+                return;
+            }
+
+            try {
+                const response = await fetch('/add-word', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        word: newWord, 
+                        sentiment: sentiment 
+                    })
+                });
+
+                const result = await response.json();
+                showNotification(result.message, result.success);
+                
+                if (result.success) {
+                    newWordInput.value = '';
+                    loadWordList();
+                }
+            } catch (error) {
+                showNotification('Lỗi kết nối đến server. Vui lòng thử lại sau.', false);
+                console.error('Lỗi khi thêm từ:', error);
+            }
+        });
+    }
+
+    // Sự kiện xóa từ
+    document.querySelectorAll('.delete-word').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            if (!isAdmin) {
+                showNotification('Chỉ quản trị viên mới có quyền xóa từ khỏi từ điển.', false);
+                return;
+            }
+
+            const wordToDelete = this.getAttribute('data-word');
+            const confirmDelete = confirm(`Bạn có chắc chắn muốn xóa từ "${wordToDelete}" khỏi từ điển?`);
+            
+            if (!confirmDelete) return;
+
+            try {
+                const response = await fetch('/delete-word', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ word: wordToDelete })
+                });
+
+                const result = await response.json();
+                showNotification(result.message, result.success);
+                
+                if (result.success) {
+                    loadWordList();
+                }
+            } catch (error) {
+                showNotification('Lỗi kết nối đến server. Vui lòng thử lại sau.', false);
+                console.error('Lỗi khi xóa từ:', error);
+            }
+        });
+    });
+
+    // Tải danh sách từ khi trang được mở
+    loadWordList();
+});
+    </script>
+{% endblock %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Kiểm tra đăng nhập khi click vào các nền tảng
+    const platformCards = document.querySelectorAll('.platform-card');
+    
+    platformCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            // Kiểm tra xem có đăng nhập không
+            const isLoggedIn = document.body.dataset.isLoggedIn === 'true';
+            
+            if (!isLoggedIn) {
+                e.preventDefault();
+                const confirmLogin = confirm('Bạn cần đăng nhập để sử dụng tính năng này. Đến trang đăng nhập ngay?');
+                if (confirmLogin) {
+                    window.location.href = "{{ url_for('login') }}";
+                }
+            }
+        });
+    });
+
+    // Tương tự cho các phần tử khác cần đăng nhập
+    // ...
+});
+</script>

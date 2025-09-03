@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-container">
+    <h1><i class="fas fa-users-cog"></i> Quản lý người dùng</h1>
+    
+    <div class="admin-actions">
+        <a href="{{ url_for('dictionary_history') }}" class="btn btn-secondary">
+            <i class="fas fa-history"></i> Lịch sử từ điển
+        </a>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Email</th>
+                    <th>Vai trò</th>
+                    <th>Ngày tạo</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user['id'] }}</td>
+                    <td>{{ user['username'] }}</td>
+                    <td>{{ user['email'] }}</td>
+                    <td>
+                        <span class="badge {{ 'badge-primary' if user['role'] == 'admin' else 'badge-secondary' }}">
+                            {{ 'Admin' if user['role'] == 'admin' else 'User' }}
+                        </span>
+                    </td>
+                    <td>{{ user['created_at'] }}</td>
+                    <td>
+                        {% if user['id'] != session['user_id'] %}
+                        <form action="{{ url_for('delete_user', user_id=user['id']) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?')">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

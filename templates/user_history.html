@@ -1,0 +1,47 @@
+<!-- templates/user_history.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-container">
+    <h1><i class="fas fa-history"></i> Lịch sử hoạt động</h1>
+    
+    <div class="table-responsive">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Hành động</th>
+                    <th>Chi tiết</th>
+                    <th>Nền tảng</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in activities %}
+                <tr>
+                    <td>{{ activity['timestamp'] }}</td>
+                    <td>
+                        {% if activity['activity_type'] == 'analyze_youtube' %}
+                            <span class="badge badge-danger">
+                                <i class="fab fa-youtube"></i> Phân tích YouTube
+                            </span>
+                        {% elif activity['activity_type'] == 'analyze_maps' %}
+                            <span class="badge badge-success">
+                                <i class="fas fa-map-marked-alt"></i> Phân tích Maps
+                            </span>
+                        {% elif activity['activity_type'] == 'analyze_facebook' %}
+                            <span class="badge badge-primary">
+                                <i class="fab fa-facebook"></i> Phân tích Facebook
+                            </span>
+                        {% else %}
+                            {{ activity['activity_type'] }}
+                        {% endif %}
+                    </td>
+                    <td>{{ activity['details'] or '' }}</td>
+                    <td>{{ activity['platform'] or '' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
